@@ -1,8 +1,10 @@
+import os
+
 from django.shortcuts import render
 import requests
 from urllib.request import urlretrieve
 
-apiKey = 'g3oEjV4urmjOu47SfmDgIvTMvnDq2aD8awgd0Sbu'
+apiKey = os.environ.get('NASA_API_KEY', 'DEMO_KEY')
 
 
 def show(request):
@@ -13,7 +15,7 @@ def show(request):
     }
     response = requests.get(URL_APOD,params=params).json()
     print(response)
-    data= {'url': response.get('hdurl'), 'explanation': response.get('explanation'), 'tittle': response.get('title')}
+    data= {'url': response.get('hdurl'), 'explanation': response.get('explanation'), 'title': response.get('title')}
     context= {
         'data': data
     }
